@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TriFusion Technology | Safety & Communication Solutions</title>
+  <meta name="description" content="TriFusion Technology (TFT) offers an extensive range of safety and communication solutions for automotive, agriculture, mining, commercial, industrial, and hospitality industries." />
+  <meta property="og:title" content="TriFusion Technology | Safety & Communication Solutions" />
+  <meta property="og:description" content="Fit-for-purpose safety and communication solutions for mobile equipment across multiple industries." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://trifusion.org" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://trifusion.org" />
+
+  <!-- Security Headers via meta -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="DENY" />
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0c0f;
+      --bg2: #111418;
+      --bg3: #181c22;
+      --border: rgba(255,255,255,0.07);
+      --text: #e8eaed;
+      --text-muted: #8a9099;
+      --accent: #e8a020;
+      --accent2: #f0b840;
+      --accent-glow: rgba(232,160,32,0.15);
+      --red: #e84040;
+      --green: #28c96b;
+      --card: #13171d;
+      --nav-h: 72px;
+      --radius: 12px;
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f5f7;
+      --bg2: #ffffff;
+      --bg3: #eceef1;
+      --border: rgba(0,0,0,0.08);
+      --text: #0f1117;
+      --text-muted: #5a6270;
+      --accent-glow: rgba(232,160,32,0.1);
+      --card: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+      overflow-x: hidden;
+    }
+
+    /* ---- SCROLLBAR ---- */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ---- NAVBAR ---- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--nav-h);
+      display: flex; align-items: center;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      background: rgba(10,12,15,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+    [data-theme="light"] nav { background: rgba(244,245,247,0.9); }
+    .nav-logo {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-logo-icon {
+      width: 32px; height: 32px; background: var(--accent);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 800; color: #000;
+    }
+    .nav-links {
+      display: flex; gap: 0.25rem; margin-left: auto;
+      list-style: none; align-items: center;
+    }
+    .nav-links a {
+      font-family: var(--font-head); font-size: 0.82rem; font-weight: 500;
+      color: var(--text-muted); text-decoration: none;
+      padding: 0.5rem 0.85rem; border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+      letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--accent-glow); }
+    .nav-links .dropdown { position: relative; }
+    .nav-links .dropdown-menu {
+      position: absolute; top: calc(100% + 0.5rem); left: 0;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); min-width: 220px;
+      padding: 0.5rem; opacity: 0; pointer-events: none;
+      transform: translateY(-8px); transition: all 0.2s;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+    }
+    .nav-links .dropdown:hover .dropdown-menu { opacity: 1; pointer-events: all; transform: none; }
+    .nav-links .dropdown-menu a {
+      display: block; padding: 0.6rem 0.85rem;
+      text-transform: none; letter-spacing: 0;
+      font-size: 0.85rem; border-radius: 8px;
+    }
+    .nav-cta {
+      background: var(--accent) !important; color: #000 !important;
+      font-weight: 700 !important;
+    }
+    .nav-cta:hover { background: var(--accent2) !important; opacity: 1; }
+    .theme-btn {
+      background: none; border: 1px solid var(--border);
+      color: var(--text-muted); cursor: pointer;
+      width: 36px; height: 36px; border-radius: 8px;
+      font-size: 1rem; margin-left: 0.5rem;
+      transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      background: none; border: none; padding: 8px; margin-left: auto;
+    }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
+    .mobile-menu {
+      display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
+      background: var(--bg2); border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem 1.5rem; z-index: 999;
+      flex-direction: column; gap: 0.25rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-head); font-weight: 500; font-size: 0.95rem;
+      color: var(--text-muted); text-decoration: none;
+      padding: 0.75rem 1rem; border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--text); background: var(--accent-glow); }
+    .mobile-menu .sub { padding-left: 2rem; font-size: 0.85rem; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* ---- PAGE CONTAINER ---- */
+    .page { padding-top: var(--nav-h); min-height: 100vh; display: none; }
+    .page.active { display: block; }
+
+    /* ---- HERO ---- */
+    .hero {
+      position: relative; overflow: hidden;
+      min-height: calc(100vh - var(--nav-h));
+      display: flex; align-items: center;
+      padding: 4rem clamp(1.5rem, 5vw, 6rem);
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse 80% 60% at 60% 50%, rgba(232,160,32,0.06) 0%, transparent 60%),
+                  radial-gradient(ellipse 40% 40% at 20% 80%, rgba(232,160,32,0.04) 0%, transparent 50%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0; opacity: 0.03;
+      background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1px solid rgba(232,160,32,0.3); border-radius: 100px;
+      padding: 0.35rem 1rem; margin-bottom: 1.5rem;
+      font-size: 0.78rem; font-weight: 500; color: var(--accent);
+      font-family: var(--font-head); letter-spacing: 0.08em; text-transform: uppercase;
+      background: rgba(232,160,32,0.06);
+    }
+    .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+    h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    .hero-desc {
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* ---- BUTTONS ---- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 1.75rem; border-radius: 10px;
+      font-family: var(--font-head); font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: all 0.2s; letter-spacing: 0.02em;
+    }
+    .btn-primary { background: var(--accent); color: #000; }
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,160,32,0.3); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+    .btn-sm { padding: 0.6rem 1.2rem; font-size: 0.82rem; }
+
+    /* ---- SECTIONS ---- */
+    section { padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 6rem); }
+    .section-label {
+      font-family: var(--font-head); font-size: 0.75rem; font-weight: 600;
+      color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800; line-height: 1.15;
+      letter-spacing: -0.02em; margin-bottom: 1rem;
+    }
+    .section-intro {
+      font-size: 1rem; color: var(--text-muted);
+      max-width: 540px; line-height: 1.7; margin-bottom: 3rem;
+    }
+
+    /* ---- STATS STRIP ---- */
+    .stats-strip {
+      background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 2.5rem clamp(1.5rem, 5vw, 6rem);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 2rem;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: var(--font-head); font-size: 2.2rem; font-weight: 800;
+      color: var(--accent); line-height: 1;
+    }
+    .stat-label { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+    /* ---- PRODUCT GRID ---- */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .product-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 2rem;
+      cursor: pointer; text-decoration: none; color: var(--text);
+      transition: all 0.25s; position: relative; overflow: hidden;
+      display: block;
+    }
+    .product-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 80% 20%, var(--accent-glow), transparent 60%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .product-card:hover { border-color: rgba(232,160,32,0.35); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+    .product-card:hover::before { opacity: 1; }
+    .card-icon {
+      width: 52px; height: 52px; background: var(--accent-glow);
+      border: 1px solid rgba(232,160,32,0.2);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1.25rem;
+    }
+    .card-title {
+      font-family: var(--font-head); font-weight: 700;
+      font-size: 1.1rem; margin-bottom: 0.75rem;
+    }
+    .card-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.25rem; }
+    .card-list { list-style: none; }
+    .card-list li {
+      font-size: 0.82rem; color: var(--text-muted);
+      padding: 0.25rem 0;
+      display: flex; align-items: flex-start; gap: 0.5rem;
+    }
+    .card-list li::before { content: '›'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .card-arrow {
+      position: absolute; right: 1.5rem; bottom: 1.5rem;
+      color: var(--accent); font-size: 1.1rem; opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .product-card:hover .card-arrow { opacity: 1; transform: translateX(4px); }
+
+    /* ---- ABOUT SECTION ---- */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+    .about-visual {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 20px; padding: 2.5rem;
+      position: relative; overflow: hidden;
+    }
+    .about-visual::after {
+      content: 'TFT'; font-family: var(--font-head); font-size: 8rem;
+      font-weight: 800; color: var(--accent); opacity: 0.04;
+      position: absolute; bottom: -1rem; right: -0.5rem; line-height: 1;
+    }
+    .value-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .value-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1rem; background: var(--bg3);
+      border-radius: 10px; border: 1px solid var(--border);
+    }
+    .value-dot {
+      width: 8px; height: 8px; background: var(--accent);
+      border-radius: 50%; flex-shrink: 0; margin-top: 0.4rem;
+    }
+    .value-text { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; }
+
+    /* ---- INDUSTRIES ---- */
+    .industries-flex { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .industry-pill {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.6rem 1.2rem; border-radius: 100px;
+      border: 1px solid var(--border); background: var(--bg2);
+      font-size: 0.85rem; color: var(--text-muted);
+      font-family: var(--font-head); font-weight: 500;
+    }
+    .industry-pill span { font-size: 1rem; }
+
+    /* ---- PARTNERS ---- */
+    .partners-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .partner-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 2rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .partner-card:hover { border-color: rgba(232,160,32,0.35); transform: translateY(-3px); }
+    .partner-name {
+      font-family: var(--font-head); font-weight: 700;
+      font-size: 1.1rem; margin-bottom: 0.75rem;
+      color: var(--accent);
+    }
+    .partner-desc { font-size: 0.87rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 1.25rem; }
+    .partner-link {
+      font-family: var(--font-head); font-size: 0.8rem;
+      color: var(--accent); text-decoration: none;
+      font-weight: 600; letter-spacing: 0.04em;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .partner-link:hover { gap: 0.7rem; }
+
+    /* ---- CONTACT ---- */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; }
+    @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+    .contact-info-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.25rem; background: var(--bg2);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      margin-bottom: 1rem;
+    }
+    .contact-icon {
+      width: 42px; height: 42px; background: var(--accent-glow);
+      border: 1px solid rgba(232,160,32,0.2);
+      border-radius: 10px; display: flex; align-items: center;
+      justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--font-head); margin-bottom: 0.2rem; }
+    .contact-val { font-size: 0.92rem; font-weight: 500; }
+    .contact-val a { color: var(--text); text-decoration: none; }
+    .contact-val a:hover { color: var(--accent); }
+    .reg-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 1.5rem; padding: 1rem; background: var(--bg2); border-radius: 10px; border: 1px solid var(--border); }
+
+    /* ---- FORM ---- */
+    .form-group { margin-bottom: 1.25rem; }
+    label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-muted); margin-bottom: 0.4rem; font-family: var(--font-head); text-transform: uppercase; letter-spacing: 0.06em; }
+    input, textarea, select {
+      width: 100%; background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.85rem 1rem; color: var(--text);
+      font-family: var(--font-body); font-size: 0.92rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    textarea { resize: vertical; min-height: 130px; }
+    .form-error { font-size: 0.78rem; color: var(--red); margin-top: 0.35rem; display: none; }
+    .form-error.show { display: block; }
+    .form-success {
+      padding: 1rem 1.5rem; background: rgba(40,201,107,0.1);
+      border: 1px solid rgba(40,201,107,0.3); border-radius: 10px;
+      color: var(--green); font-size: 0.9rem; display: none; margin-top: 1rem;
+    }
+    .form-success.show { display: block; }
+    .honeypot { display: none !important; }
+    .rate-limit-msg { font-size: 0.82rem; color: var(--red); display: none; margin-top: 0.5rem; }
+    .rate-limit-msg.show { display: block; }
+
+    /* ---- PAGE HERO (inner pages) ---- */
+    .page-hero {
+      padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 5vw, 6rem);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2); position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; top: -40%; right: -10%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(232,160,32,0.06), transparent 60%);
+      pointer-events: none;
+    }
+    .breadcrumb {
+      font-size: 0.8rem; color: var(--text-muted);
+      margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+    .breadcrumb-sep { opacity: 0.4; }
+    .page-hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 0.75rem; }
+    .page-hero p { font-size: 1rem; color: var(--text-muted); max-width: 600px; }
+
+    /* ---- PRODUCT DETAIL PAGE ---- */
+    .product-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    @media (max-width: 768px) { .product-detail-grid { grid-template-columns: 1fr; } }
+    .feature-list { display: flex; flex-direction: column; gap: 0.6rem; }
+    .feature-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.75rem 1rem; background: var(--bg2);
+      border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem;
+    }
+    .feature-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+    .section-divider {
+      font-family: var(--font-head); font-weight: 700; font-size: 0.75rem;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--text-muted); margin: 2rem 0 1rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .section-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* ---- CTA BLOCK ---- */
+    .cta-block {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 20px; padding: 3rem; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-block::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(232,160,32,0.07), transparent 70%);
+    }
+    .cta-block h2 { margin-bottom: 0.75rem; position: relative; }
+    .cta-block p { color: var(--text-muted); margin-bottom: 2rem; position: relative; }
+    .cta-block .btn { position: relative; }
+
+    /* ---- FOOTER ---- */
+    footer {
+      background: var(--bg2); border-top: 1px solid var(--border);
+      padding: 3rem clamp(1.5rem, 5vw, 6rem) 2rem;
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 3rem; margin-bottom: 3rem; }
+    @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+    @media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-brand p { font-size: 0.87rem; color: var(--text-muted); margin-top: 0.75rem; line-height: 1.65; }
+    .footer-col h4 {
+      font-family: var(--font-head); font-weight: 700; font-size: 0.82rem;
+      text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-col a {
+      font-size: 0.87rem; color: var(--text-muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--accent); }
+    .footer-bottom {
+      padding-top: 2rem; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+      font-size: 0.8rem; color: var(--text-muted);
+    }
+    .footer-contact-item { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+    .footer-contact-item a { color: var(--text-muted); text-decoration: none; }
+    .footer-contact-item a:hover { color: var(--accent); }
+
+    /* ---- ANIMATIONS ---- */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .animate-fadeup { animation: fadeUp 0.6s ease both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+
+    /* ---- SERVICES PAGE ---- */
+    .services-hero-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+    .service-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 2rem;
+      transition: all 0.25s; position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--accent); opacity: 0; transition: opacity 0.3s;
+    }
+    .service-card:hover { border-color: rgba(232,160,32,0.3); transform: translateY(-3px); }
+    .service-card:hover::before { opacity: 1; }
+
+    /* ---- BACK BUTTON ---- */
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      color: var(--text-muted); font-size: 0.87rem;
+      cursor: pointer; background: none; border: none;
+      font-family: var(--font-body); padding: 0; margin-bottom: 1rem;
+      transition: color 0.2s;
+    }
+    .back-btn:hover { color: var(--accent); }
+
+    /* ---- ABOUT PAGE ---- */
+    .mission-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+    .mission-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.75rem;
+    }
+    .mission-card-title { font-family: var(--font-head); font-weight: 700; margin-bottom: 0.75rem; font-size: 1rem; }
+    .mission-card p { font-size: 0.87rem; color: var(--text-muted); line-height: 1.65; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 3rem 1.5rem; }
+      .products-grid { grid-template-columns: 1fr; }
+      .contact-grid, .product-detail-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================ NAVBAR -->
+<nav role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-icon">TFT</div>
+    TriFusion<span> Technology</span>
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+    <li><a href="#" onclick="showPage('about')" id="nav-about">About</a></li>
+    <li class="dropdown">
+      <a href="#" onclick="showPage('products')">Products ▾</a>
+      <div class="dropdown-menu">
+        <a href="#" onclick="showPage('product-lighting')">💡 Lighting Solutions</a>
+        <a href="#" onclick="showPage('product-vehicle')">🚗 Vehicle Safety Systems</a>
+        <a href="#" onclick="showPage('product-comms')">📡 Communications</a>
+        <a href="#" onclick="showPage('product-aircon')">❄️ Air Conditioning</a>
+        <a href="#" onclick="showPage('product-power')">⚡ Power Supply Solutions</a>
+        <a href="#" onclick="showPage('product-security')">🔒 Security</a>
+        <a href="#" onclick="showPage('services')">🔧 Services</a>
+      </div>
+    </li>
+    <li><a href="#" onclick="showPage('partners')" id="nav-partners">Partners</a></li>
+    <li><a href="#" onclick="showPage('contact')" class="nav-cta btn" id="nav-contact">Contact Us</a></li>
+  </ul>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme" title="Toggle dark/light mode">🌙</button>
+  <button class="hamburger" onclick="toggleMobile()" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+  <a href="#" onclick="showPage('home');toggleMobile()">Home</a>
+  <a href="#" onclick="showPage('about');toggleMobile()">About</a>
+  <a href="#" onclick="showPage('products');toggleMobile()">Products</a>
+  <a href="#" onclick="showPage('product-lighting');toggleMobile()" class="sub">↳ Lighting Solutions</a>
+  <a href="#" onclick="showPage('product-vehicle');toggleMobile()" class="sub">↳ Vehicle Safety Systems</a>
+  <a href="#" onclick="showPage('product-comms');toggleMobile()" class="sub">↳ Communications</a>
+  <a href="#" onclick="showPage('product-aircon');toggleMobile()" class="sub">↳ Air Conditioning</a>
+  <a href="#" onclick="showPage('product-power');toggleMobile()" class="sub">↳ Power Supply Solutions</a>
+  <a href="#" onclick="showPage('product-security');toggleMobile()" class="sub">↳ Security</a>
+  <a href="#" onclick="showPage('services');toggleMobile()" class="sub">↳ Services</a>
+  <a href="#" onclick="showPage('partners');toggleMobile()">Partners</a>
+  <a href="#" onclick="showPage('contact');toggleMobile()">Contact Us</a>
+</div>
+
+<!-- ============================================================ HOME PAGE -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="hero-badge animate-fadeup">South Africa · Global Operations</div>
+      <h1 class="animate-fadeup delay-1">Safety & <em>Technology</em><br>Solutions That Work</h1>
+      <p class="hero-desc animate-fadeup delay-2">
+        TriFusion Technology delivers fit-for-purpose safety, communication, and equipment solutions for mining, automotive, agriculture, industrial, and commercial operations.
+      </p>
+      <div class="hero-actions animate-fadeup delay-3">
+        <a href="#" onclick="showPage('products')" class="btn btn-primary">Explore Products →</a>
+        <a href="#" onclick="showPage('contact')" class="btn btn-outline">Get a Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-strip" role="region" aria-label="Company stats">
+    <div class="stat">
+      <div class="stat-num">7+</div>
+      <div class="stat-label">Product Categories</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Strategic Partners</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Industries Served</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">ZA · ZM</div>
+      <div class="stat-label">Operating Markets</div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS OVERVIEW -->
+  <section aria-label="Products">
+    <div class="section-label">Our Products</div>
+    <h2>Complete Equipment Solutions</h2>
+    <p class="section-intro">
+      From vehicle safety to wireless communications, TFT partners with leading manufacturers to deliver proven technology across the full spectrum of industrial and commercial needs.
+    </p>
+    <div class="products-grid" role="list">
+      <a href="#" onclick="showPage('product-lighting')" class="product-card" role="listitem">
+        <div class="card-icon">💡</div>
+        <div class="card-title">Lighting Solutions</div>
+        <div class="card-desc">Industrial, automotive & mining LED systems including light bars, towers, and underground strip lighting.</div>
+        <ul class="card-list">
+          <li>Lighting Towers & Message Boards</li>
+          <li>Automotive & Mining LED Light Bars</li>
+          <li>Underground & Portable Strip Lighting</li>
+        </ul>
+        <span class="card-arrow">→</span>
+      </a>
+      <a href="#" onclick="showPage('product-vehicle')" class="product-card" role="listitem">
+        <div class="card-icon">🚗</div>
+        <div class="card-title">Vehicle Safety Systems</div>
+        <div class="card-desc">Comprehensive fleet safety and monitoring for mining and commercial vehicles.</div>
+        <ul class="card-list">
+          <li>AI Dash Cams & Fatigue Monitoring</li>
+          <li>Live GPS & Fleet Monitoring</li>
+          <li>Radar & Proximity Detection</li>
+        </ul>
+        <span class="card-arrow">→</span>
+      </a>
+      <a href="#" onclick="showPage('product-comms')" class="product-card" role="listitem">
+        <div class="card-icon">📡</div>
+        <div class="card-title">Communications</div>
+        <div class="card-desc">One-stop wireless solutions from WiFi to microwave and 5G-ready LTE networks.</div>
+        <ul class="card-list">
+          <li>WiFi, MIMO & MMW Radio</li>
+          <li>Microwave Long-range (100km+)</li>
+          <li>LTE 4G/5G & Network Switches</li>
+        </ul>
+        <span class="card-arrow">→</span>
+      </a>
+      <a href="#" onclick="showPage('product-aircon')" class="product-card" role="listitem">
+        <div class="card-icon">❄️</div>
+        <div class="card-title">Air Conditioning</div>
+        <div class="card-desc">HVAC and climate control solutions across residential, commercial, and industrial applications.</div>
+        <ul class="card-list">
+          <li>Midwall Splits, Cassettes & In-ceiling</li>
+          <li>Syklone Air Management Systems</li>
+          <li>Full HVAC Solutions</li>
+        </ul>
+        <span class="card-arrow">→</span>
+      </a>
+      <a href="#" onclick="showPage('product-power')" class="product-card" role="listitem">
+        <div class="card-icon">⚡</div>
+        <div class="card-title">Power Supply Solutions</div>
+        <div class="card-desc">Reliable power solutions engineered for demanding industrial and remote environments.</div>
+        <ul class="card-list">
+          <li>Industrial Power Systems</li>
+          <li>Backup & UPS Solutions</li>
+          <li>Remote Site Power Management</li>
+        </ul>
+        <span class="card-arrow">→</span>
+      </a>
+      <a href="#" onclick="showPage('product-security')" class="product-card" role="listitem">
+        <div class="card-icon">🔒</div>
+        <div class="card-title">Security</div>
+        <div class="card-desc">Integrated surveillance, access control, and safety lockout systems for secure operations.</div>
+        <ul class="card-list">
+          <li>Surveillance Camera Systems</li>
+          <li>Biometric Scanners</li>
+          <li>Lockout/Tagout Solutions</li>
+        </ul>
+        <span class="card-arrow">→</span>
+      </a>
+      <a href="#" onclick="showPage('services')" class="product-card" role="listitem">
+        <div class="card-icon">🔧</div>
+        <div class="card-title">Services</div>
+        <div class="card-desc">Sourcing, procurement, and project support — if you can't find it, TFT will source it for you.</div>
+        <ul class="card-list">
+          <li>Product Sourcing & Procurement</li>
+          <li>Installation & Commissioning</li>
+          <li>Technical Consulting</li>
+        </ul>
+        <span class="card-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);" aria-label="Industries served">
+    <div class="section-label">Industries We Serve</div>
+    <h2>Built for Demanding Environments</h2>
+    <p class="section-intro">Our solutions are trusted across high-stakes industries where reliability and safety are non-negotiable.</p>
+    <div class="industries-flex">
+      <div class="industry-pill"><span>⛏️</span> Mining</div>
+      <div class="industry-pill"><span>🚜</span> Agriculture</div>
+      <div class="industry-pill"><span>🏭</span> Industrial</div>
+      <div class="industry-pill"><span>🚗</span> Automotive</div>
+      <div class="industry-pill"><span>🏗️</span> Commercial</div>
+      <div class="industry-pill"><span>🏨</span> Hospitality</div>
+    </div>
+  </section>
+
+  <!-- ABOUT TEASER -->
+  <section aria-label="About TriFusion">
+    <div class="about-grid">
+      <div>
+        <div class="section-label">About TFT</div>
+        <h2>Your Partner in Safe, Productive Operations</h2>
+        <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem;">
+          TriFusion Technology understands that our customers are continuously judged by the highest standards. The facilities they operate are expected to always be safe, environmentally sound, and profitable.
+        </p>
+        <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 2rem;">
+          Our strategy is to understand your requirements and production environment, then partner with leading companies and technologies to deliver fit-for-purpose solutions that guarantee the outcomes you need.
+        </p>
+        <a href="#" onclick="showPage('about')" class="btn btn-outline">Learn About Us →</a>
+      </div>
+      <div class="about-visual">
+        <div class="value-list">
+          <div class="value-item"><div class="value-dot"></div><div class="value-text"><strong>Work safe</strong> — be safe and make sure that everybody else does as well</div></div>
+          <div class="value-item"><div class="value-dot"></div><div class="value-text"><strong>Strive to be the best</strong> — be proud of the products, services and solutions delivered</div></div>
+          <div class="value-item"><div class="value-dot"></div><div class="value-text"><strong>Persevere</strong> — through trying times and be motivated by accomplishments</div></div>
+          <div class="value-item"><div class="value-dot"></div><div class="value-text"><strong>Show respect</strong> — compassion and understanding toward others</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BLOCK -->
+  <section aria-label="Call to action">
+    <div class="cta-block">
+      <h2>Can't find what you need?</h2>
+      <p>TFT specialises in product sourcing and procurement. If it exists, we'll find it for you.</p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="#" onclick="showPage('services')" class="btn btn-primary">View Our Services</a>
+        <a href="#" onclick="showPage('contact')" class="btn btn-outline">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================================================ ABOUT PAGE -->
+<div class="page" id="page-about">
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span class="breadcrumb-sep">›</span> About</div>
+    <h1>About TriFusion Technology</h1>
+    <p>A technology company built on the values of safety, quality, and genuine customer partnership.</p>
+  </div>
+  <section>
+    <div class="about-grid">
+      <div>
+        <div class="section-label">Our Strategy</div>
+        <h2>Understanding Your Environment</h2>
+        <p style="color: var(--text-muted); line-height: 1.75; margin-bottom: 1.25rem;">
+          Our strategy is to understand our customers' requirements and production environment, then to partner with companies and technologies in order to deliver fit-for-purpose solutions that guarantee our customers the outcome they require.
+        </p>
+        <p style="color: var(--text-muted); line-height: 1.75; margin-bottom: 1.25rem;">
+          We aim to always put our customer's requirements first and to always conduct ourselves in a positive, responsible and enthusiastic manner.
+        </p>
+        <p style="color: var(--text-muted); line-height: 1.75;">
+          <em>Our promise:</em> To always uphold our values and strive to provide our customers with unrivalled service delivery and exceptional product quality and value.
+        </p>
+      </div>
+      <div class="about-visual">
+        <div class="section-label">Our Goals</div>
+        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
+          TFT's goal is to create true commercial value for our customers by enabling them to manage, control and minimize the inherent risks that typically affect companies who utilise man and machinery.
+        </p>
+        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; margin-top: 1rem;">
+          We understand that the facilities our customers care for are expected to always be safe, environmentally sound and profitable — even though this is ever-changing and never-ending.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="section-label">Our Values</div>
+    <h2>What We Stand For</h2>
+    <p class="section-intro">Honouring our company values always takes top priority. These principles guide every decision we make.</p>
+    <div class="mission-grid">
+      <div class="mission-card">
+        <div class="card-icon" style="margin-bottom: 1rem;">🛡️</div>
+        <div class="mission-card-title">Safety First</div>
+        <p>Work safe, be safe and make sure that everybody else does as well — in every project, every time.</p>
+      </div>
+      <div class="mission-card">
+        <div class="card-icon" style="margin-bottom: 1rem;">🏆</div>
+        <div class="mission-card-title">Strive for Excellence</div>
+        <p>Be the best in everything we do and be proud of the products, services and solutions we deliver.</p>
+      </div>
+      <div class="mission-card">
+        <div class="card-icon" style="margin-bottom: 1rem;">💪</div>
+        <div class="mission-card-title">Perseverance</div>
+        <p>Push through trying times and let accomplishments be the motivator that drives us forward.</p>
+      </div>
+      <div class="mission-card">
+        <div class="card-icon" style="margin-bottom: 1rem;">🤝</div>
+        <div class="mission-card-title">Respect & Compassion</div>
+        <p>Show respect, compassion and understanding toward others in all interactions and relationships.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Our View</div>
+    <h2>Our Aim</h2>
+    <p style="color: var(--text-muted); line-height: 1.75; max-width: 680px; margin-bottom: 2.5rem;">
+      We aim to always put our customer's requirements first and to always conduct ourselves in a positive, responsible and enthusiastic manner. Not just as a supplier — but as a long-term partner invested in your success.
+    </p>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+      <a href="#" onclick="showPage('services')" class="btn btn-primary">View Our Services</a>
+      <a href="#" onclick="showPage('partners')" class="btn btn-outline">Our Partners</a>
+      <a href="#" onclick="showPage('contact')" class="btn btn-outline">Contact Us</a>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================ PRODUCTS PAGE -->
+<div class="page" id="page-products">
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span class="breadcrumb-sep">›</span> Products</div>
+    <h1>Our Product Range</h1>
+    <p>Comprehensive safety, communication, and infrastructure solutions for every industry need.</p>
+  </div>
+  <section>
+    <div class="products-grid" role="list">
+      <a href="#" onclick="showPage('product-lighting')" class="product-card" role="listitem">
+        <div class="card-icon">💡</div>
+        <div class="card-title">Lighting Solutions</div>
+        <div class="card-desc">From portable LED strips to full lighting tower deployments for industrial and underground environments.</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a href="#" onclick="showPage('product-vehicle')" class="product-card" role="listitem">
+        <div class="card-icon">🚗</div>
+        <div class="card-title">Vehicle Safety Systems</div>
+        <div class="card-desc">Advanced vehicle monitoring, proximity detection and fleet management for mining and commercial fleets.</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a href="#" onclick="showPage('product-comms')" class="product-card" role="listitem">
+        <div class="card-icon">📡</div>
+        <div class="card-title">Communications</div>
+        <div class="card-desc">Wireless infrastructure from site-scale WiFi to long-range microwave links and 5G-ready cellular.</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a href="#" onclick="showPage('product-aircon')" class="product-card" role="listitem">
+        <div class="card-icon">❄️</div>
+        <div class="card-title">Air Conditioning</div>
+        <div class="card-desc">Full HVAC range including commercial splits, cassettes, and industrial air management systems.</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a href="#" onclick="showPage('product-power')" class="product-card" role="listitem">
+        <div class="card-icon">⚡</div>
+        <div class="card-title">Power Supply Solutions</div>
+        <div class="card-desc">Industrial power systems designed for reliability in off-grid and demanding site conditions.</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a href="#" onclick="showPage('product-security')" class="product-card" role="listitem">
+        <div class="card-icon">🔒</div>
+        <div class="card-title">Security</div>
+        <div class="card-desc">Surveillance, biometric access control, and lockout/tagout safety systems for secure facilities.</div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a href="#" onclick="showPage('services')" class="product-card" role="listitem">
+        <div class="card-icon">🔧</div>
+        <div class="card-title">Services</div>
+        <div class="card-desc">Product sourcing, procurement, installation, and technical consulting services.</div>
+        <span class="card-arrow">→</span>
+      </a>
+    </div>
+  </section>
+  <section>
+    <div class="cta-block">
+      <h2>Need something not listed here?</h2>
+      <p>TriFusion specialises in sourcing and procurement. Contact us with your requirements.</p>
+      <a href="#" onclick="showPage('contact')" class="btn btn-primary">Get in Touch</a>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================ LIGHTING PAGE -->
+<div class="page" id="page-product-lighting">
+  <div class="page-hero">
+    <button class="back-btn" onclick="showPage('products')">← Back to Products</button>
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span class="breadcrumb-sep">›</span><a href="#" onclick="showPage('products')">Products</a><span class="breadcrumb-sep">›</span>Lighting Solutions</div>
+    <h1>💡 Lighting Solutions</h1>
+    <p>Industrial-grade lighting for automotive, mining, industrial, and underground applications.</p>
+  </div>
+  <section>
+    <div class="product-detail-grid">
+      <div>
+        <div class="section-label">What We Supply</div>
+        <h2>Lighting for Every Environment</h2>
+        <p style="color: var(--text-muted); line-height: 1.75; margin-bottom: 2rem;">
+          From the depths of underground mining operations to open-pit sites and commercial fleet vehicles, TFT provides lighting solutions engineered for performance, longevity, and safety in the most demanding conditions.
+        </p>
+        <div class="section-divider">General Lighting</div>
+        <div class="feature-list">
+          <div class="feature-item"><div class="feature-dot"></div> Lighting Towers</div>
+          <div class="feature-item"><div class="feature-dot"></div> Message Boards</div>
+          <div class="feature-item"><div class="feature-dot"></div> Industrial Lighting</div>
+          <div class="feature-item"><div class="feature-dot"></div> Portable LED Strip Lighting Solutions</div>
+          <div class="feature-item"><div class="feature-dot"></div> Underground LED Strip Lighting Solutions</div>
+        </div>
+        <div class="section-divider">Automotive & Mining</div>
+        <div class="feature-list">
+          <div class="feature-item"><div class="feature-dot"></div> Automotive LED Lights & Light Bars</div>
+          <div class="feature-item"><div class="feature-dot"></div> Automotive Strobe Lights</div>
+          <div class="feature-item"><div class="feature-dot"></div> Mining LED Lights & Light Bars</div>
+        </div>
+      </div>
+      <div>
+        <div style="background: var(--bg2); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem;">
+          <div class="section-label">Industries</div>
+          <div class="industries-flex" style="margin-bottom: 2rem;">
+            <div class="industry-pill"><span>⛏️</span> Mining</div>
+            <div class="industry-pill"><span>🚗</span> Automotive</div>
+            <div class="industry-pill"><span>🏭</span> Industrial</div>
+          </div>
+          <div class="section-label">Why TFT Lighting</div>
+          <div class="value-list">
+            <div class="value-item"><div class="value-dot"></div><div class="value-text">Energy-efficient LED technology reduces operating costs</div></div>
+            <div class="value-item"><div class="value-dot"></div><div class="value-text">Ruggedised for high-vibration and dust-heavy environments</div></div>
+            <div class="value-item"><div class="value-dot"></div><div class="value-text">Sourcing and procurement for custom requirements</div></div>
+          </div>
+          <div style="margin-top: 2rem;">
+            <a href="#" onclick="showPage('contact')" class="btn btn-primary" style="width: 100%; justify-content: center;">Get a Quote →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================ VEHICLE SAFETY PAGE -->
+<div class="page" id="page-product-vehicle">
+  <div class="page-hero">
+    <button class="back-btn" onclick="showPage('products')">← Back to Products</button>
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span class="breadcrumb-sep">›</span><a href="#" onclick="showPage('products')">Products</a><span class="breadcrumb-sep">›</span>Vehicle Safety Systems</div>
+    <h1>🚗 Vehicle Safety Systems</h1>
+    <p>Advanced safety technology for mining and commercial fleets — protecting people and assets.</p>
+  </div>
+  <section>
+    <div class="product-detail-grid">
+      <div>
+        <div class="section-label">Product Range</div>
+        <h2>Mining & Commercial Fleet Safety</h2>
+        <p style="color: var(--text-muted); line-height: 1.75; margin-bottom: 2rem;">
+          Comprehensive safety solutions designed for the unique challenges of mining and commercial fleet operations. From AI-powered cameras to radar proximity systems and full GPS fleet management.
+        </p>
+        <div class="section-divider">Safety Systems</div>
+        <div class="feature-list">
+          <div class="feature-item"><div class="feature-dot"></div> Safety Tip Systems</div>
+          <div class="feature-item"><div class="feature-dot"></div> Fail-safe Braking Systems</div>
+          <div class="feature-item"><div class="feature-dot"></div> Dash Cams with Artificial Intelligence (AI)</div>
+          <div class="feature-item"><div class="feature-dot"></div> Fatigue Monitoring</div>
+          <div class="feature-item"><div class="feature-dot"></div> Camera Systems</div>
+          <div class="feature-item"><div class="feature-dot"></div> On-board Recording Solutions</div>
+          <div class="feature-item"><div class="feature-dot"></div> Radar (Including CAN-BUS Radar Solutions)</div>
+          <div class="feature-item"><div class="feature-dot"></div> Ultrasonic Distance Sensors</div>
+          <div class="feature-item"><div class="feature-dot"></div> FLIR Cameras</div>
+          <div class="feature-item"><div class="feature-dot"></div> High-wall Detection Systems</div>
+          <div class="feature-item"><div class="feature-dot"></div> Lock-out Box & Safety Switch Solutions</div>
+          <div class="feature-item"><div class="feature-dot"></div> Tire Monitoring</div>
+          <div class="feature-item"><div class="feature-dot"></div> Mounting Solutions</div>
+          <div class="feature-item"><div class="feature-dot"></div> Hydraulic Access Ladders</div>
+        </div>
+        <div class="section-divider">Fleet Monitoring Systems</div>
+        <div class="feature-list">
+          <div class="feature-item"><div class="feature-dot"></div> Dash Cams</div>
+          <div class="feature-item"><div class="feature-dot"></div> Live GPS Tracking (with or without video)</div>
+          <div class="feature-item"><div class="feature-dot"></div> Cross-border Tracking Systems</div>
+          <div class="feature-item"><div class="feature-dot"></div> Full Fleet Monitoring Systems</div>
+          <div class="feature-item"><div class="feature-dot"></div> Basic GPS Tracking Systems</div>
+          <div class="feature-item"><div class="feature-dot"></div> Vehicle Information Systems (VIMS)</div>
+        </div>
+      </div>
+      <div>
+        <div style="background: var(--bg2); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem;">
+          <div class="section-label">Industries</div>
+          <div class="industries-flex" style="margin-bottom: 2rem;">
+            <div class="industry-pill"><span>⛏️</span> Mining</div>
+            <div class="industry-pill"><span>🚗</span> Automotive</div>
+            <div class="industry-pill"><span>🚜</span> Agriculture</div>
+            <div class="industry-pill"><span>🏗️</span> Commercial</div>
+          </div>
+          <div class="section-label">Key Partner</div>
+          <div style="padding: 1.25rem; background: var(--bg3); border-radius: 10px; border: 1px solid var(--border); margin-bottom: 1.5rem;">
+            <div class="partner-name" style="margin-bottom: 0.5rem;">Brigade Electronics</div>
+            <p style="font-size: 0.83rem; color: var(--text-muted); line-height: 1.6;">Market leaders in vehicle safety devices since 1976 — 360° cameras, reversing alarms, obstacle detection and more.</p>
+          </div>
+          <a href="#" onclick="showPage('contact')" class="btn btn-primary" style="width: 100%; justify-content: center;">Request a Solution →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================ COMMUNICATIONS PAGE -->
+<div class="page" id="page-product-comms">
+  <div class="page-hero">
+    <button class="back-btn" onclick="showPage('products')">← Back to Products</button>
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span class="breadcrumb-sep">›</span><a href="#" onclick="showPage('products')">Products</a><span class="breadcrumb-sep">›</span>Communications</div>
+    <h1>📡 Communications</h1>
+    <p>One-stop shop for all wireless communication needs — from site-wide WiFi to city-scale networks.</p>
+  </div>
+  <section>
+    <div class="product-detail-grid">
+      <div>
+        <div class="section-label">Wireless Technologies</div>
+        <h2>Every Wireless Standard Covered</h2>
+        <p style="color: var(--text-muted); line-height: 1.75; margin-bottom: 2rem;">
+          Whether you need site-wide WiFi coverage, long-range microwave backhaul, or a future-ready 5G LTE deployment, TFT sources and supplies the right wireless infrastructure for your environment and scale.
+        </p>
+        <div class="feature-list">
+          <div class="feature-item"><div class="feature-dot"></div> WiFi — All current standards covered</div>
+          <div class="feature-item"><div class="feature-dot"></div> MIMO Radio — City-scale networks</div>
+          <div class="feature-item"><div class="feature-dot"></div> MMW (Millimetre Wave) — High speed 10Gig+</div>
+          <div class="feature-item"><div class="feature-dot"></div> MW (Microwave) — Long range, 100km+</div>
+          <div class="feature-item"><div class="feature-dot"></div> FSO (Free Space Optics) — High speed 1Gig+</div>
+          <div class="feature-item"><div class="feature-dot"></div> LTE — 4G + latest Release 3GPP for 5G</div>
+          <div class="feature-item"><div class="feature-dot"></div> Network Switches</div>
+          <div class="feature-item"><div class="feature-dot"></div> Two-way Radio Communication Network Solutions</div>
+        </div>
+      </div>
+      <div>
+        <div style="background: var(--bg2); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem;">
+          <div class="section-label">Partner Expertise</div>
+          <div style="padding: 1.25rem; background: var(--bg3); border-radius: 10px; border: 1px solid var(--border); margin-bottom: 1.5rem;">
+            <div class="partner-name" style="margin-bottom: 0.5rem;">Future Digital Communications</div>
+            <p style="font-size: 0.83rem; color: var(--text-muted); line-height: 1.6;">Specialist consulting and project management for mining, transportation and telecommunications industries.</p>
+          </div>
+          <div class="value-list">
+            <div class="value-item"><div class="value-dot"></div><div class="value-text">Turnkey end-to-end solutions from planning to deployment</div></div>
+            <div class="value-item"><div class="value-dot"></div><div class="value-text">Coverage for remote and underground environments</div></div>
+          </div>
+          <div style="margin-top: 2rem;">
+            <a href="#" onclick="showPage('contact')" class="btn btn-primary" style="width: 100%; justify-content: center;">Discuss Your Network →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================ AIR CON PAGE -->
+<div class="page" id="page-product-aircon">
+  <div class="page-hero">
+    <button class="back-btn" onclick="showPage('products')">← Back to Products</button>
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span class="breadcrumb-sep">›</span><a href="#" onclick="showPage('products')">Products</a><span class="breadcrumb-sep">›</span>Air Conditioning</div>
+    <h1>❄️ Air Conditioning</h1>
+    <p>Commercial and industrial climate control — from standard splits to full HVAC systems.</p>
+  </div>
+  <section>
+    <div class="product-detail-grid">
+      <div>
+        <div class="section-label">Product Range</div>
+        <h2>Climate Control for Every Application</h2>
+        <p style="color: var(--text-muted); line-height: 1.75; margin-bottom: 2rem;">
+          TFT supplies a full range of air conditioning and HVAC systems suitable for commercial offices, industrial facilities, hospitality environments, and residential installations.
+        </p>
+        <div class="feature-list">
+          <div class="feature-item"><div class="feature-dot"></div> Midwall Split Units</div>
+          <div class="feature-item"><div class="feature-dot"></div> In-ceiling Units</div>
+          <div class="feature-item"><div class="feature-dot"></div> Cassette Units</div>
+          <div class="feature-item"><div class="feature-dot"></div> Hide-away Units</div>
+          <div class="feature-item"><div class="feature-dot"></div> Syklone Air Management Systems and Filters</div>
+          <div class="feature-item"><div class="feature-dot"></div> HVAC (Heating, Ventilation & Air Conditioning)</div>
+        </div>
+      </div>
+      <div>
+        <div style="background: var(--bg2); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem;">
+          <div class="section-label">Industries Served</div>
+          <div class="industries-flex" style="margin-bottom: 2rem;">
+            <div class="industry-pill"><span>🏗️</span> Commercial</div>
+            <div class="industry-pill"><span>🏭</span> Industrial</div>
+            <div class="industry-pill"><span>🏨</span> Hospitality</div>
+          </div>
+          <a href="#" onclick="showPage('contact')" class="btn btn-primary" style="width: 100%; justify-content: center;">Get a Quote →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================ POWER SUPPLY PAGE -->
+<div class="page" id="page-product-power">
+  <div class="page-hero">
+    <button class="back-btn" onclick="showPage('products')">← Back to Products</button>
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span class="breadcrumb-sep">›</span><a href="#" onclick="showPage('products')">Products</a><span class="breadcrumb-sep">›</span>Power Supply Solutions</div>
+    <h1>⚡ Power Supply Solutions</h1>
+    <p>Reliable industrial power solutions designed for demanding and remote environments.</p>
+  </div>
+  <section>
+    <div class="product-detail-grid">
+      <div>
+        <div class="section-label">Solutions Available</div>
+        <h2>Power Where You Need It</h2>
+        <p style="color: var(--text-muted); line-height: 1.75; margin-bottom: 2rem;">
+          TFT sources and supplies industrial power solutions engineered for reliability in off-grid, remote, and high-demand environments. Contact us with your specific power requirements and we will find the right solution.
+        </p>
+        <div class="feature-list">
+          <div class="feature-item"><div class="feature-dot"></div> Industrial Power Systems</div>
+          <div class="feature-item"><div class="feature-dot"></div> Backup & UPS Solutions</div>
+          <div class="feature-item"><div class="feature-dot"></div> Remote Site Power Management</div>
+          <div class="feature-item"><div class="feature-dot"></div> Custom Power Sourcing & Procurement</div>
+        </div>
+        <div style="margin-top: 2rem; padding: 1.5rem; background: var(--bg2); border: 1px solid rgba(232,160,32,0.2); border-radius: 12px;">
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.65;">
+            <strong style="color: var(--accent);">Can't find exactly what you need?</strong><br>
+            TriFusion specialises in product sourcing. If it exists, we will find it. Contact us with your specifications and we'll get back to you promptly.
+          </p>
+        </div>
+      </div>
+      <div>
+        <div style="background: var(--bg2); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem;">
+          <div class="section-label">Industries</div>
+          <div class="industries-flex" style="margin-bottom: 2rem;">
+            <div class="industry-pill"><span>⛏️</span> Mining</div>
+            <div class="industry-pill"><span>🏭</span> Industrial</div>
+            <div class="industry-pill"><span>🚜</span> Agriculture</div>
+          </div>
+          <a href="#" onclick="showPage('contact')" class="btn btn-primary" style="width: 100%; justify-content: center;">Enquire Now →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================ SECURITY PAGE -->
+<div class="page" id="page-product-security">
+  <div class="page-hero">
+    <button class="back-btn" onclick="showPage('products')">← Back to Products</button>
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span class="breadcrumb-sep">›</span><a href="#" onclick="showPage('products')">Products</a><span class="breadcrumb-sep">›</span>Security</div>
+    <h1>🔒 Security</h1>
+    <p>Integrated surveillance, access control, and safety lockout systems for secure operations.</p>
+  </div>
+  <section>
+    <div class="product-detail-grid">
+      <div>
+        <div class="section-label">Security Solutions</div>
+        <h2>Protecting People & Assets</h2>
+        <p style="color: var(--text-muted); line-height: 1.75; margin-bottom: 2rem;">
+          From perimeter surveillance to biometric access control and safety lockout systems, TFT provides the security infrastructure that keeps your facilities, equipment, and people safe.
+        </p>
+        <div class="feature-list">
+          <div class="feature-item"><div class="feature-dot"></div> Surveillance Camera Systems</div>
+          <div class="feature-item"><div class="feature-dot"></div> Biometric Scanners</div>
+          <div class="feature-item"><div class="feature-dot"></div> Lockout / Tagout Solutions</div>
+        </div>
+      </div>
+      <div>
+        <div style="background: var(--bg2); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem;">
+          <div class="section-label">Applications</div>
+          <div class="industries-flex" style="margin-bottom: 2rem;">
+            <div class="industry-pill"><span>⛏️</span> Mining</div>
+            <div class="industry-pill"><span>🏭</span> Industrial</div>
+            <div class="industry-pill"><span>🏗️</span> Commercial</div>
+          </div>
+          <a href="#" onclick="showPage('contact')" class="btn btn-primary" style="width: 100%; justify-content: center;">Request a Consultation →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================ SERVICES PAGE -->
+<div class="page" id="page-services">
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span class="breadcrumb-sep">›</span> Services</div>
+    <h1>🔧 Our Services</h1>
+    <p>Beyond products — TriFusion provides sourcing, procurement, and consulting to solve your unique challenges.</p>
+  </div>
+  <section>
+    <div class="section-label">What We Do</div>
+    <h2>Solving Problems Others Can't</h2>
+    <p class="section-intro">If you can't find what you need on our product pages, TFT's sourcing and procurement service can find it. We leverage our global partner network to deliver fit-for-purpose solutions.</p>
+    <div class="services-hero-grid">
+      <div class="service-card">
+        <div class="card-icon">🔍</div>
+        <div class="card-title">Product Sourcing</div>
+        <div class="card-desc" style="margin-bottom: 1.5rem;">Can't find the specific product you need? TFT has an extensive partner network and can source fit-for-purpose equipment from global suppliers.</div>
+        <a href="#" onclick="showPage('contact')" class="btn btn-outline btn-sm">Enquire →</a>
+      </div>
+      <div class="service-card">
+        <div class="card-icon">📦</div>
+        <div class="card-title">Procurement</div>
+        <div class="card-desc" style="margin-bottom: 1.5rem;">Streamlined procurement services to get the right product to the right place at the right time, minimising your downtime and administrative burden.</div>
+        <a href="#" onclick="showPage('contact')" class="btn btn-outline btn-sm">Enquire →</a>
+      </div>
+      <div class="service-card">
+        <div class="card-icon">🛠️</div>
+        <div class="card-title">Installation & Commissioning</div>
+        <div class="card-desc" style="margin-bottom: 1.5rem;">Technical support for the installation and commissioning of equipment supplied by TFT, ensuring everything works correctly from day one.</div>
+        <a href="#" onclick="showPage('contact')" class="btn btn-outline btn-sm">Enquire →</a>
+      </div>
+      <div class="service-card">
+        <div class="card-icon">💡</div>
+        <div class="card-title">Technical Consulting</div>
+        <div class="card-desc" style="margin-bottom: 1.5rem;">Not sure what solution is right for your environment? Our team will assess your requirements and recommend the best-fit technology for your specific use case.</div>
+        <a href="#" onclick="showPage('contact')" class="btn btn-outline btn-sm">Enquire →</a>
+      </div>
+      <div class="service-card">
+        <div class="card-icon">🌍</div>
+        <div class="card-title">Global Supply</div>
+        <div class="card-desc" style="margin-bottom: 1.5rem;">TFT operates across South Africa, Zambia, and internationally. We can arrange supply and logistics across multiple markets.</div>
+        <a href="#" onclick="showPage('contact')" class="btn btn-outline btn-sm">Enquire →</a>
+      </div>
+      <div class="service-card">
+        <div class="card-icon">🤝</div>
+        <div class="card-title">Partner Solutions</div>
+        <div class="card-desc" style="margin-bottom: 1.5rem;">Access products and expertise from our strategic partners — Brigade Electronics, Future Digital Communications, and Zamaka Services.</div>
+        <a href="#" onclick="showPage('partners')" class="btn btn-outline btn-sm">View Partners →</a>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="cta-block">
+      <h2>Not sure where to start?</h2>
+      <p>Describe your challenge and we'll recommend the right solution.</p>
+      <a href="#" onclick="showPage('contact')" class="btn btn-primary">Contact Our Team</a>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================ PARTNERS PAGE -->
+<div class="page" id="page-partners">
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span class="breadcrumb-sep">›</span> Partners</div>
+    <h1>Our Partners</h1>
+    <p>Strategic partnerships with leading technology companies to deliver best-in-class solutions.</p>
+  </div>
+  <section>
+    <div class="section-label">Strategic Alliances</div>
+    <h2>Backed by Industry Leaders</h2>
+    <p class="section-intro">TFT partners with proven, globally recognised companies to ensure our customers always receive the highest quality products and support.</p>
+    <div class="partners-grid">
+      <div class="partner-card">
+        <div class="card-icon">🚛</div>
+        <div class="partner-name">Brigade Electronics</div>
+        <div class="partner-desc">Brigade Electronics is a market leader of safety devices, with solutions to suit all commercial vehicles and mobile plant. Since 1976 when they introduced the very first reversing alarm to Europe, Brigade has championed the cause of vehicle and plant safety. Their product portfolio includes 360° camera systems, camera monitor systems, White Sound® reversing alarms, obstacle detection sensors, obstacle detection radar, and digital recorders.</div>
+        <a href="https://brigade-electronics.com/" target="_blank" rel="noopener noreferrer" class="partner-link">Visit Brigade Electronics →</a>
+      </div>
+      <div class="partner-card">
+        <div class="card-icon">📡</div>
+        <div class="partner-name">Future Digital Communications</div>
+        <div class="partner-desc">Future Digital Communications leverages the extensive collaborative experience of its specialist team to offer a niche consulting and project management service to the mining, transportation, and telecommunication industries. This is coupled with the selective distribution of key products to provide a turnkey end-to-end offering.</div>
+        <a href="https://future-digital.co.za/" target="_blank" rel="noopener noreferrer" class="partner-link">Visit Future Digital →</a>
+      </div>
+      <div class="partner-card">
+        <div class="card-icon">🌍</div>
+        <div class="partner-name">Zamaka Services & Solutions</div>
+        <div class="partner-desc">Zamaka Services & Solutions Limited has built a reputation of offering an extensive range of innovative premium solutions and services to cater for the General Engineering, Automotive, Agriculture, Mining, Commercial, Industrial, Hospitality and Domestic industries. Zamaka provides both premium product quality and global professional support.</div>
+        <a href="http://www.zamaka.net/" target="_blank" rel="noopener noreferrer" class="partner-link">Visit Zamaka →</a>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="cta-block">
+      <h2>Interested in partnering with TFT?</h2>
+      <p>We are always looking to build relationships with quality-focused technology companies.</p>
+      <a href="#" onclick="showPage('contact')" class="btn btn-primary">Get in Touch</a>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================ CONTACT PAGE -->
+<div class="page" id="page-contact">
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span class="breadcrumb-sep">›</span> Contact</div>
+    <h1>Contact Us</h1>
+    <p>Have a query? We'll get back to you as soon as possible. Alternatively, reach us directly.</p>
+  </div>
+  <section>
+    <div class="contact-grid">
+      <!-- Contact Info -->
+      <div>
+        <div class="section-label">Get in Touch</div>
+        <h2>We'd Love to Hear From You</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.92rem; line-height: 1.7;">Whether you have a product enquiry, need a quote, or want to discuss sourcing — our team is ready to help.</p>
+
+        <div class="contact-info-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-val">Centurion, Gauteng, South Africa</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val"><a href="mailto:info@trifusion.org">info@trifusion.org</a></div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">South African Tel</div>
+            <div class="contact-val"><a href="tel:+27833324219">+27 83 332 4219</a></div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">🌍</div>
+          <div>
+            <div class="contact-label">Global / International Tel</div>
+            <div class="contact-val"><a href="tel:+260964467257">+260 96 446 7257</a></div>
+          </div>
+        </div>
+
+        <div class="reg-note">
+          <strong>TriFusion Technology (PTY) Ltd</strong><br>
+          Reg. No. 2020/039731/07
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div>
+        <div style="background: var(--bg2); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem;">
+          <h3 style="font-family: var(--font-head); font-weight: 700; margin-bottom: 1.75rem; font-size: 1.1rem;">Send Us a Message</h3>
+          <form id="contactForm" novalidate onsubmit="handleSubmit(event)" autocomplete="on">
+            <!-- Honeypot anti-spam -->
+            <input type="text" name="website" class="honeypot" tabindex="-1" aria-hidden="true" autocomplete="off" />
+
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" placeholder="Jane / Joe" required
+                     minlength="2" maxlength="100" autocomplete="name"
+                     oninput="clearError('name')" />
+              <div class="form-error" id="name-error">Please enter your name (at least 2 characters).</div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="you@example.co.za" required
+                     maxlength="200" autocomplete="email"
+                     oninput="clearError('email')" />
+              <div class="form-error" id="email-error">Please enter a valid email address.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject *</label>
+              <input type="text" id="subject" name="subject" placeholder="Product enquiry / Quote request" required
+                     minlength="3" maxlength="150"
+                     oninput="clearError('subject')" />
+              <div class="form-error" id="subject-error">Please provide a subject.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" placeholder="How can we help you today?" required
+                        minlength="10" maxlength="2000"
+                        oninput="clearError('message')"></textarea>
+              <div class="form-error" id="message-error">Please enter your message (at least 10 characters).</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;" id="submitBtn">
+              Send Message →
+            </button>
+            <div class="rate-limit-msg" id="rateLimitMsg">Too many submissions. Please wait a moment before trying again.</div>
+            <div class="form-success" id="formSuccess">
+              ✅ Thank you! Your message has been sent. We will be in contact as soon as possible.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================ FOOTER -->
+<footer role="contentinfo">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+        <div class="nav-logo-icon">TFT</div>
+        <span style="font-family: var(--font-head); font-weight: 800; font-size: 1.1rem;">TriFusion <span style="color: var(--accent)">Technology</span></span>
+      </div>
+      <p>Delivering fit-for-purpose safety and communication solutions for mining, automotive, industrial, and commercial operations across South Africa and globally.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('product-lighting')">Lighting Solutions</a></li>
+        <li><a href="#" onclick="showPage('product-vehicle')">Vehicle Safety Systems</a></li>
+        <li><a href="#" onclick="showPage('product-comms')">Communications</a></li>
+        <li><a href="#" onclick="showPage('product-aircon')">Air Conditioning</a></li>
+        <li><a href="#" onclick="showPage('product-power')">Power Supply Solutions</a></li>
+        <li><a href="#" onclick="showPage('product-security')">Security</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('home')">Home</a></li>
+        <li><a href="#" onclick="showPage('about')">About Us</a></li>
+        <li><a href="#" onclick="showPage('services')">Services</a></li>
+        <li><a href="#" onclick="showPage('partners')">Partners</a></li>
+        <li><a href="#" onclick="showPage('contact')">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-item">📍 Centurion, Gauteng, South Africa</div>
+      <div class="footer-contact-item">✉️ <a href="mailto:info@trifusion.org">info@trifusion.org</a></div>
+      <div class="footer-contact-item">📞 <a href="tel:+27833324219">+27 83 332 4219</a></div>
+      <div class="footer-contact-item">🌍 <a href="tel:+260964467257">+260 96 446 7257</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 TriFusion Technology (PTY) Ltd · Reg. No. 2020/039731/07</span>
+    <span style="color: var(--text-muted); font-size: 0.78rem;">All rights reserved</span>
+  </div>
+</footer>
+
+<script>
+  // ---- THEME ----
+  const savedTheme = localStorage.getItem('tft-theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('tft-theme', next);
+    document.querySelector('.theme-btn').textContent = next === 'dark' ? '🌙' : '☀️';
+  }
+  if (savedTheme === 'light') document.querySelector('.theme-btn').textContent = '☀️';
+
+  // ---- ROUTING ----
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('page-' + id);
+    if (target) { target.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + id);
+    if (navEl) navEl.classList.add('active');
+    return false;
+  }
+
+  // ---- MOBILE MENU ----
+  function toggleMobile() {
+    const menu = document.getElementById('mobileMenu');
+    const btn = document.querySelector('.hamburger');
+    const open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }
+
+  // ---- FORM VALIDATION & SUBMISSION ----
+  const SANITIZE = str => String(str).replace(/[<>&"'\/]/g, c =>
+    ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;','/':'&#x2F;'}[c]));
+
+  const submissions = [];
+  const RATE_LIMIT = 3;
+  const RATE_WINDOW = 60000;
+
+  function isRateLimited() {
+    const now = Date.now();
+    const recent = submissions.filter(t => now - t < RATE_WINDOW);
+    return recent.length >= RATE_LIMIT;
+  }
+
+  function showError(field, msg) {
+    const el = document.getElementById(field + '-error');
+    if (el) { el.textContent = msg; el.classList.add('show'); }
+    const input = document.getElementById(field);
+    if (input) input.style.borderColor = 'var(--red)';
+  }
+
+  function clearError(field) {
+    const el = document.getElementById(field + '-error');
+    if (el) el.classList.remove('show');
+    const input = document.getElementById(field);
+    if (input) input.style.borderColor = '';
+  }
+
+  function validateEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('formSuccess').classList.remove('show');
+    document.getElementById('rateLimitMsg').classList.remove('show');
+
+    // Honeypot check
+    const honeypot = document.querySelector('.honeypot');
+    if (honeypot && honeypot.value) return;
+
+    // Rate limit
+    if (isRateLimited()) {
+      document.getElementById('rateLimitMsg').classList.add('show');
+      return;
+    }
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    let valid = true;
+    if (!name || name.length < 2) { showError('name', 'Please enter your name (at least 2 characters).'); valid = false; }
+    if (!validateEmail(email)) { showError('email', 'Please enter a valid email address.'); valid = false; }
+    if (!subject || subject.length < 3) { showError('subject', 'Please provide a subject.'); valid = false; }
+    if (!message || message.length < 10) { showError('message', 'Please enter your message (at least 10 characters).'); valid = false; }
+
+    if (!valid) return;
+
+    // Sanitize
+    const safeData = {
+      name: SANITIZE(name),
+      email: SANITIZE(email),
+      subject: SANITIZE(subject),
+      message: SANITIZE(message)
+    };
+
+    // Simulate send (in production, POST to backend)
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+
+    setTimeout(() => {
+      submissions.push(Date.now());
+      document.getElementById('contactForm').reset();
+      document.getElementById('formSuccess').classList.add('show');
+      btn.disabled = false;
+      btn.textContent = 'Send Message →';
+      console.log('Form data (sanitized):', safeData);
+    }, 800);
+  }
+
+  // ---- SCROLL ANIMATIONS ----
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .partner-card, .mission-card, .service-card, .contact-info-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
